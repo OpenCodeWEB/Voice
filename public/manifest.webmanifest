@@ -1,0 +1,17 @@
+{
+  "name": "xVoice AI — Limit-free voice generator",
+  "short_name": "xVoice AI",
+  "description": "Open-source, zero-limit multilingual text-to-speech. Free forever, private, in your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

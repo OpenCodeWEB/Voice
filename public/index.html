@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>xVoice AI — Limit-free multilingual voice generator</title>
+  <meta name="description" content="xVoice AI — open-source, zero-limit text-to-speech in many languages. Free forever, private, all in your browser." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <meta name="theme-color" content="#0b0f1a" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7c3aed" />
+            <stop offset="1" stop-color="#22d3ee" />
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#lg)" />
+        <path d="M24 12a2 2 0 0 0-2 2v20a2 2 0 0 0 4 0V14a2 2 0 0 0-2-2z" fill="#fff" />
+        <path d="M15 19a2 2 0 0 0-2 2v6a2 2 0 0 0 4 0v-6a2 2 0 0 0-2-2zm18 0a2 2 0 0 0-2 2v6a2 2 0 0 0 4 0v-6a2 2 0 0 0-2-2z" fill="#fff" opacity=".85" />
+        <path d="M8 22a2 2 0 0 0-2 2v2a2 2 0 0 0 4 0v-2a2 2 0 0 0-2-2zm32 0a2 2 0 0 0-2 2v2a2 2 0 0 0 4 0v-2a2 2 0 0 0-2-2z" fill="#fff" opacity=".6" />
+      </svg>
+      <span class="brand-name">xVoice <em>AI</em></span>
+    </div>
+    <nav class="topnav">
+      <a href="#studio">Studio</a>
+      <a href="#voices">Voices</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/OpenCodeWEB/Voice" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Speak in <span class="grad">any language</span>.<br />Zero limits. Zero cost.</h1>
+      <p class="hero-sub">xVoice AI is an open-source voice generator that runs entirely in your browser — unlimited characters, unlimited generations, complete privacy. Your words never leave this device.</p>
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat"><b id="stat-langs">–</b><span>languages</span></div>
+        <div class="stat"><b id="stat-voices">–</b><span>voices</span></div>
+        <div class="stat"><b id="stat-gens">0</b><span>generations</span></div>
+      </div>
+      <a class="cta" href="#studio">Start speaking →</a>
+    </section>
+
+    <!-- STUDIO -->
+    <section class="studio card" id="studio">
+      <h2>Voice Studio</h2>
+      <div class="studio-grid">
+        <div class="controls">
+          <label class="field">
+            <span>Text to speak</span>
+            <textarea id="text" rows="4" placeholder="Type anything… try: Hello world! / হ্যালো, আমি xVoice AI — সীমাহীন ভয়েস জেনারেশন।" spellcheck="false"></textarea>
+          </label>
+          <div class="row">
+            <label class="field grow">
+              <span>Language</span>
+              <select id="lang"></select>
+            </label>
+            <label class="field grow">
+              <span>Voice</span>
+              <select id="voice"></select>
+            </label>
+          </div>
+          <div class="row">
+            <label class="field grow"><span>Rate <output id="out-rate">1.0</output></span><input type="range" id="rate" min="0.5" max="2" step="0.05" value="1" /></label>
+            <label class="field grow"><span>Pitch <output id="out-pitch">1.0</output></span><input type="range" id="pitch" min="0.5" max="2" step="0.05" value="1" /></label>
+          </div>
+          <label class="field"><span>Volume <output id="out-vol">1.0</output></span><input type="range" id="volume" min="0" max="1" step="0.05" value="1" /></label>
+          <div class="btn-row">
+            <button id="speak" class="btn primary">▶ Speak</button>
+            <button id="stop" class="btn" disabled>■ Stop</button>
+            <button id="download" class="btn accent" disabled>⬇ Download</button>
+          </div>
+          <p class="note" id="status">Loading voices…</p>
+        </div>
+        <aside class="samples card">
+          <h3>Sample phrases</h3>
+          <ul id="samples">
+            <li><button data-s="Hello! This is xVoice AI — free, unlimited and private.">English</button></li>
+            <li><button data-s="হ্যালো! আমি xVoice AI — বিনামূল্যে, সীমাহীন এবং ব্যক্তিগত।">বাংলা</button></li>
+            <li><button data-s="Hola! Esto es xVoice AI — gratis, ilimitado y privado.">Español</button></li>
+            <li><button data-s="Bonjour ! C'est xVoice AI — gratuit, illimité et privé.">Français</button></li>
+            <li><button data-s="Hallo! Das ist xVoice AI — kostenlos, unbegrenzt und privat.">Deutsch</button></li>
+            <li><button data-s="こんにちは！xVoice AI — 無料で、無制限で、プライベートです。">日本語</button></li>
+            <li><button data-s="你好！这是 xVoice AI——免费、无限、私密。">中文</button></li>
+            <li><button data-s="नमस्ते! यह xVoice AI है — मुफ़्त, असीमित और निजी।">हिन्दी</button></li>
+            <li><button data-s="Привет! Это xVoice AI — бесплатно, без ограничений и конфиденциально.">Русский</button></li>
+          </ul>
+        </aside>
+      </div>
+      <p class="fineprint">Every voice runs locally through your browser's speech engine. No servers, no keys, no quotas.</p>
+    </section>
+
+    <!-- VOICES -->
+    <section class="card" id="voices">
+      <h2>Voice catalog</h2>
+      <div class="row">
+        <input id="vsearch" class="grow" type="search" placeholder="Search language or voice…" />
+        <select id="vlang" aria-label="Filter by language"><option value="">All languages</option></select>
+      </div>
+      <ul class="voice-list" id="voice-list"></ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="card" id="about">
+      <h2>About xVoice AI</h2>
+      <p><b>xVoice AI</b> is the open-source, limit-free multilingual voice generator from <a href="https://github.com/OpenCodeWEB" target="_blank" rel="noopener">OpenCodeWEB</a>.</p>
+      <ul class="about-list">
+        <li>🔓 <b>Open source</b> — MIT licensed, code on <a href="https://github.com/OpenCodeWEB/Voice" target="_blank" rel="noopener">GitHub</a>. All updates land on the <code>Dev</code> branch.</li>
+        <li>🚫 <b>No limits</b> — no accounts, no API keys, no character caps, no paywalls. Ever.</li>
+        <li>🔒 <b>Private</b> — synthesis happens on your device via the Web Speech API. Your text never leaves your computer.</li>
+        <li>🌍 <b>Many languages</b> — every voice your browser exposes, grouped by language with one-click samples.</li>
+        <li>💾 <b>Downloadable</b> — capture and save your narration as an audio file.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 OpenCodeWEB — xVoice AI is free software (MIT).</span>
+    <span class="foot-links"><a href="https://github.com/OpenCodeWEB/Voice" target="_blank" rel="noopener">Source</a> · <a href="https://vaix.pages.dev" rel="noopener">vaix.pages.dev</a></span>
+  </footer>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
